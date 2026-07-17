@@ -218,7 +218,7 @@ Table + Chart Display
 
 ---
 
-## 👨‍💻 Author
+##  Author
 
 **Jayasree A B**
 
