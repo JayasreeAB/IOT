@@ -1,10 +1,10 @@
-# 🌡️ Cloud-Based Temperature Monitoring System
+#  Cloud-Based Temperature Monitoring System
 
 A Python-based IoT simulation project that generates temperature readings, stores them in a Supabase cloud database, and visualizes the data through a Flask web dashboard.
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 
 This project simulates an IoT temperature sensor by generating random temperature values between **20°C and 40°C** every 5 seconds.
 
@@ -17,7 +17,7 @@ The generated data is uploaded to a **Supabase Cloud Database** and displayed on
 
 ---
 
-## 🚀 Features
+##  Features
 
 ### Sensor Simulation
 - Generates random temperatures between 20°C and 40°C
@@ -45,7 +45,7 @@ The generated data is uploaded to a **Supabase Cloud Database** and displayed on
 
 ---
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 | Technology | Purpose |
 |------------|---------|
@@ -57,7 +57,7 @@ The generated data is uploaded to a **Supabase Cloud Database** and displayed on
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 TemperatureMonitoring/
@@ -75,7 +75,7 @@ TemperatureMonitoring/
 
 ---
 
-## 🗄️ Database Schema
+##  Database Schema
 
 Table Name: `temperature_readings`
 
@@ -89,7 +89,7 @@ Table Name: `temperature_readings`
 
 ---
 
-## ⚙️ Installation
+##  Installation
 
 ### Clone Repository
 
@@ -121,7 +121,7 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Running the Project
+##  Running the Project
 
 ### Step 1: Start Sensor Simulation
 
@@ -153,7 +153,7 @@ http://127.0.0.1:5000
 
 ---
 
-## 📊 Dashboard Features
+##  Dashboard Features
 
 ### Temperature Statistics
 
@@ -174,7 +174,7 @@ Displays all stored temperature readings retrieved from Supabase.
 
 ---
 
-## 🔄 System Workflow
+##  System Workflow
 
 ```text
 Sensor Simulation
@@ -197,7 +197,7 @@ Table + Chart Display
 
 ---
 
-## 📷 Screenshots
+##  Screenshots
 
 ### Supabase Database
 (Add screenshot here)
@@ -207,7 +207,7 @@ Table + Chart Display
 
 ---
 
-## 🎯 Future Improvements
+##  Future Improvements
 
 - User Authentication
 - Date Range Filtering
