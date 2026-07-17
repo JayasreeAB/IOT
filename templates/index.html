@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Monitoring Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .top-section{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:20px;
+}
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+            min-width:250px;
+        }
+
+        .card h3{
+            color:#666;
+            margin-bottom:10px;
+        }
+
+        .card h2{
+            color:#007bff;
+        }
+
+        .reload-btn{
+            padding:12px 20px;
+            border:none;
+            background:#007bff;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .reload-btn:hover{
+            background:#0056b3;
+        }
+
+        .chart-container,
+        .table-container{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#007bff;
+            color:white;
+            padding:12px;
+        }
+
+        table td{
+            padding:10px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        table tr:hover{
+            background:#f1f1f1;
+        }
+
+        h2{
+            margin-bottom:15px;
+        }
+
+
+        .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card h3{
+    color:#666;
+    margin-bottom:10px;
+}
+
+.stat-card h1{
+    color:#007bff;
+    margin-bottom:8px;
+}
+
+.stat-card p{
+    color:#888;
+}
+
+.top-section{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:20px;
+}
+
+.chart-container canvas{
+    max-height:400px;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1> Cloud Temperature Monitoring Dashboard</h1>
+
+    <div class="top-section">
+        <button class="reload-btn" onclick="window.location.reload();">
+            🔄 Reload Data
+        </button>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Latest Temperature</h3>
+            <h1>{{ latest_temp }} °C</h1>
+            <p>{{ latest_time }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Average Temperature</h3>
+            <h1>{{ avg_temp }} °C</h1>
+            <p>All Readings</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Highest Temperature</h3>
+            <h1>{{ max_temp }} °C</h1>
+            <p>
+                {% if max_record %}
+                    {{ max_record.timestamp }}
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Lowest Temperature</h3>
+            <h1>{{ min_temp }} °C</h1>
+            <p>
+                {% if min_record %}
+                    {{ min_record.timestamp }}
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+        <h2>Temperature vs Time</h2>
+        <canvas id="tempChart"></canvas>
+    </div>
+
+    <div class="table-container">
+
+        <h2>Temperature Records</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Temperature (°C)</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.temperature }}</td>
+                    <td>{{ row.date }}</td>
+                    <td>{{ row.time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+const labels = {{ labels | tojson | safe }};
+const temperatures = {{ temperatures | tojson | safe }};
+
+const ctx = document.getElementById('tempChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Temperature (°C)',
+            data: temperatures,
+            borderWidth: 3,
+            tension: 0.3,
+            fill: false
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: false
+            }
+        }
+    }
+});
+
+setTimeout(function () {
+    location.reload();
+}, 5000);
+
+</script>
+
+</body>
+</html>
